@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Department";
+}
+@section Title {
+    <h3>Departments</h3>
+}
+
+@await Html.PartialAsync("_SearchBar")
+
+<table class="table table-strip">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="department-list">
+       @*  @await Component.InvokeAsync("DepartmentList") *@
+    </tbody>
+</table>
+<br />
+<a class="btn btn-primary" href="/departments/create">Add</a>
+
+@section Scripts {
+    <script>
+        loadDepartments("");
+
+        document.querySelector("#search-btn").addEventListener("click", async () => {
+            var filter = document.querySelector("#search-filter").value;
+            loadDepartments(filter)
+        });
+
+        async function loadDepartments(filter) {
+            var response = await fetch(`/department-list/${filter}`);
+            var departmentSHTML = await response.text();
+            document.querySelector("#department-list").innerHTML = departmentSHTML;
+        }
+
+    </script>
+}

@@ -1,0 +1,43 @@
+﻿@page
+@model DepartsCRUD.Pages.Employees.IndexModel
+
+@section Title {
+    <h3>Employees</h3>
+}
+
+@await Html.PartialAsync("_SearchBar")
+
+<table class="table table-strip">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="employee-list">
+       @* @await Component.InvokeAsync("EmployeeList"); *@
+    </tbody>
+</table>
+<br />
+<a class="btn btn-primary" href="/employees/create">Add</a>
+
+@section Scripts {
+<script>
+    loadEmployees("");
+    
+    document.querySelector("#search-btn").addEventListener("click", async () => {
+        var filter = document.querySelector("#search-filter").value;
+        loadEmployees(filter)
+    });
+
+    async function loadEmployees(filter) {
+        var response = await fetch(`/employees?filter=${filter}&handler=SearchEmployeeResult`);
+        var departmentSHTML = await response.text();
+        document.querySelector("#employee-list").innerHTML = departmentSHTML;
+    }
+
+</script>
+}
