@@ -1,25 +1,25 @@
 ﻿@model Department
 
-<form method="post" action="/departments/@ViewBag.Action">
+<form method="post" asp-controller="Departments" asp-action="@ViewBag.Action">
 
     @if (ViewBag.action == "edit")
     {
-        <input type="hidden" name="Id" value="@Model.Id" />
+        <input asp-for="Id" />
     }
     <div class="row mb-3">
         <div class="col-2">
-            <label class="col-form-label">Name</label>
+            <label class="col-form-label" asp-for="Name"></label>
         </div>
         <div class="col-6">
-            <input type="text" name="Name" value="@Model.Name" class="form-control" />
+            <input asp-for="Name" class="form-control" />
         </div>
     </div>
     <div class="row mb-3">
         <div class="col-2">
-            <label class="col-form-label">Description</label>
+            <label class="col-form-label" asp-for="Description"></label>
         </div>
         <div class="col-6">
-            <input type="text" name="Description" value="@Model.Description" class="form-control" />
+            <input asp-for="Description" class="form-control" />
         </div>
     </div>
     <div class="row mb-3">
@@ -32,8 +32,8 @@
             <div class="col-4">
                 @if (ViewBag.Action == "edit")
                 {
-                    <a asp-page="/employees/departmentemployees"
-                    asp-route-departmentId="@Model.Id" class="btn btn-link">Check Employees</a>
+                    <a asp-page="/employees/departmentemployees" asp-route-departmentId="@Model.Id"
+                        class="btn btn-link">Check Employees</a>
                 }
             </div>
         </div>
