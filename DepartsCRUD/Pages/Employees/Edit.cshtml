@@ -16,3 +16,18 @@
     <button type="submit" id="delete-employee" class="btn btn-danger">Delete
     </button>
 </form>
+
+@section Scripts {
+    <script>
+        document.querySelector("#delete-employee").addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const employeeName = "@Model.EmployeeViewModel.Employee.Name";
+            const userConfirmation = confirm(`Are you sure you want to delete the employee: ${employeeName}`)
+
+            if(userConfirmation){
+                document.forms["deleteEmployeeForm"].submit();
+            }
+        });
+    </script>
+}
