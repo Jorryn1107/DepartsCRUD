@@ -24,7 +24,7 @@ namespace DepartsCRUD.Pages.Employees
             if (!ModelState.IsValid)
             {
                 var errors = ModelStateHelper.GetErrors(ModelState);
-                return RedirectToPage("/Error", errors);
+                return RedirectToPage("/Error", new {errors});
             }
 
             if (EmployeeViewModel is not null && EmployeeViewModel.Employee is not null)
