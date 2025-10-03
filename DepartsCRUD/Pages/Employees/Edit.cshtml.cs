@@ -32,5 +32,19 @@ namespace DepartsCRUD.Pages.Employees
 
             return RedirectToPage("Index");
         }
+
+        public IActionResult OnPostDeleteEmployee(int id)
+        {
+
+            var employee = EmployeeRepository.GetEmployeeById(id);
+            if (employee is null)
+            {
+                ModelState.AddModelError("id", "Employee not found.");
+               var errors = ModelStateHelper.GetErrors(ModelState);
+                return RedirectToPage("/Error", new { errors });
+            }
+            EmployeeRepository.DeleteEmployee(employee);
+            return RedirectToPage("Index");
+        }
     }
 }
