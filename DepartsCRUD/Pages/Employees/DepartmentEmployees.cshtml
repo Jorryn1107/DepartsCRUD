@@ -1,0 +1,23 @@
+﻿@page "{departmentId:int}"
+@model DepartsCRUD.Pages.Employees.DepartmentEmployeesModel
+@{
+}
+
+@section Title {
+    <h3>Employees of Department: @Model.DepartmentName</h3>
+}
+
+<table class="table table-strip">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="employee-list">
+       @await Component.InvokeAsync("EmployeeList", new {filter = "", departmentId = Model.DepartmentId});
+    </tbody>
+</table>

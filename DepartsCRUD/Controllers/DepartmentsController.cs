@@ -1,3 +1,4 @@
+using DepartsCRUD.Helpers;
 using DepartsCRUD.Model;
 using Microsoft.AspNetCore.Mvc;
 
@@ -40,7 +41,7 @@ namespace DepartsCRUD.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return View("Error", GetErrors());
+                return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
             DepartmentRepository.UpdateDepartment(department);
             return RedirectToAction(nameof(Index));
@@ -51,7 +52,7 @@ namespace DepartsCRUD.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return View("Error", GetErrors());
+                return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
             DepartmentRepository.AddDepartment(department);
             return RedirectToAction(nameof(Index));
@@ -70,25 +71,10 @@ namespace DepartsCRUD.Controllers
             var department = DepartmentRepository.GetDepartmentById(id);
             if (department == null)
             {
-                return View("Error", GetErrors());
+                return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
             DepartmentRepository.DeleteDepartment(department);
             return RedirectToAction(nameof(Index));
-        }
-
-
-
-        private List<string> GetErrors()
-        {
-            List<string> errorMessage = new List<string>();
-            foreach (var value in ModelState.Values)
-            {
-                foreach (var error in value.Errors)
-                {
-                    errorMessage.Add(error.ErrorMessage);
-                }
-            }
-            return errorMessage;
         }
 
     };

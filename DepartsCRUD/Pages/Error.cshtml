@@ -1,0 +1,17 @@
+﻿@page
+@model DepartsCRUD.Pages.ErrorModel
+
+@section Title {
+    <h3>Error Page</h3>
+}
+
+<h1 style="color:red">Errors:</h1>
+<ul>
+    @if (Model is not null && Model.Errors is not null && Model.Errors.Count > 0)
+    {
+        foreach (var errorMessage in Model.Errors)
+        {
+            <li>@errorMessage</li>
+        }
+    }
+</ul>

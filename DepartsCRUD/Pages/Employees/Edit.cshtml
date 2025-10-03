@@ -1,0 +1,11 @@
+﻿@page
+@model DepartsCRUD.Pages.Employees.EditModel
+@{
+    ViewBag.Action = "edit";
+}
+
+@section Title {
+    <h3>Edit Employee</h3>
+}
+
+@await Html.PartialAsync("_EmployeeDetail", Model.EmployeeViewModel)

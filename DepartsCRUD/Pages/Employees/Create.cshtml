@@ -1,0 +1,13 @@
+﻿@page
+@model DepartsCRUD.Pages.Employees.CreateModel
+@{
+    ViewBag.Action = "create";
+}
+
+@section Title {
+    <h3>Add Employee</h3>
+}
+
+@await Html.PartialAsync("_EmployeeDetail", Model.EmployeeViewModel)
+
+
