@@ -12,6 +12,7 @@
             </div>
             <div class="col-6">
                 <input asp-for="Employee.Name" class="form-control" />
+                <span asp-validation-for="Employee.Name" class="text-danger"></span>
             </div>
         </div>
         <div class="row mb-3">
@@ -20,6 +21,7 @@
             </div>
             <div class="col-6">
                 <input asp-for="Employee.Position" class="form-control" />
+                <span asp-validation-for="Employee.Position" class="text-danger"></span>
             </div>
         </div>
         <div class="row mb-3">
@@ -37,7 +39,7 @@
             <div class="col-6">
                 <select class="form-control"
                     asp-for="Employee.DepartmentId" 
-                    asp-items='Model.Departments.Select(x => new SelectListItem() {
+                    asp-items='Model.Departments?.Select(x => new SelectListItem() {
                         Text = x.Name,
                         Value = x.Id.ToString(),
                         Selected = (ViewBag.Action == "edit" && x.Id ==  Model.Employee.DepartmentId )})' >
@@ -50,6 +52,7 @@
                             <option value="0">-- Please Select --</option>
                         }
                 </select>
+                <span asp-validation-for="Employee.DepartmentId" class="text-danger"></span>
             </div>
         </div>
          <div class="row mb-3">

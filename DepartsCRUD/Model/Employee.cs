@@ -14,6 +14,7 @@ public class Employee
     public string? Position { get; set; }
     public double? Salary { get; set; }
     [Display(Name = "Department")]
+    [Range(1, int.MaxValue, ErrorMessage = "Please select a department.")]
     public int DepartmentId { get; set; }
 
     public Department? Department { get; set; }
