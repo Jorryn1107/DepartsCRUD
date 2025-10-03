@@ -1,3 +1,5 @@
+using DepartsCRUD.Helpers;
+using DepartsCRUD.Model;
 using DepartsCRUD.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -6,9 +8,29 @@ namespace DepartsCRUD.Pages.Employees
 {
     public class EditModel : PageModel
     {
-        public EmployeeViewModel? EmployeeViewModel{ get; set; }
-        public void OnGet()
+        [BindProperty]
+        public EmployeeViewModel? EmployeeViewModel { get; set; }
+        public void OnGet(int id)
         {
+            EmployeeViewModel = new EmployeeViewModel();
+            EmployeeViewModel.Employee = EmployeeRepository.GetEmployeeById(id);
+            EmployeeViewModel.Departments = DepartmentRepository.GetDepartments();
+        }
+
+        public IActionResult Onpost()
+        {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelStateHelper.GetErrors(ModelState);
+                return RedirectToPage("/Error", new { errors });
+            }
+
+            if (EmployeeViewModel is not null && EmployeeViewModel.Employee is not null)
+            {
+                EmployeeRepository.UpdateEmployee(EmployeeViewModel.Employee);
+            }
+
+            return RedirectToPage("Index");
         }
     }
 }

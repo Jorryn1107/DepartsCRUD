@@ -5,7 +5,7 @@
     <form method="post">
         @Html.AntiForgeryToken()
         @if(ViewBag.Action == "edit"){
-            <input type="hidden" name="Employee.Id" value="Model.Employee.Id" />
+            <input type="hidden" name="Employee.Id" value="@Model.Employee.Id" />
         }
         <div class="row mb-3">
             <div class="col-2">
