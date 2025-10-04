@@ -8,9 +8,12 @@ namespace DepartsCRUD.Controllers
     public class DepartmentsController : Controller
     {
          private readonly IDepartmentRepository departmentRepository;
-        public DepartmentsController(IDepartmentRepository departmentRepository)
+        private readonly IDepartmentApiRepository departmentApiRepository;
+
+        public DepartmentsController(IDepartmentRepository departmentRepository, IDepartmentApiRepository departmentApiRepository)
         {
             this.departmentRepository = departmentRepository;
+            this.departmentApiRepository = departmentApiRepository;
         }
 
         [HttpGet]
@@ -33,7 +36,6 @@ namespace DepartsCRUD.Controllers
         }
 
         [HttpGet]
-        //[EndpointExpiresFilter(ExpiryDate ="2028-10-3")]     
         public IActionResult Details(int id)
         {
             var department = departmentRepository.GetDepartmentById(id);

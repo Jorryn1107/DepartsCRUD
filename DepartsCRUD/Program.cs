@@ -2,14 +2,17 @@ using DepartsCRUD.Model;
 using DepartsCRUD.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews(option =>
-{
-    option.Filters.Add<WriteToConsoleResourceFilter>();
-});
+builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
 builder.Services.AddSingleton<IDepartmentRepository, DepartmentRepository>();
 builder.Services.AddSingleton<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddTransient<IDepartmentApiRepository, DepartmentApiRepository>();
+
+builder.Services.AddHttpClient("ApiEndpoint", client =>
+{
+    client.BaseAddress = new Uri("http://localhost:5065/");
+});
 
 var app = builder.Build();
 
@@ -30,5 +33,6 @@ app.MapControllerRoute(
 );
 
 app.MapRazorPages();
+
 
 app.Run();
