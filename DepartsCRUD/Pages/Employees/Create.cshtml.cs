@@ -10,13 +10,21 @@ namespace DepartsCRUD.Pages.Employees
     
     public class CreateModel : PageModel
     {
+        private readonly IDepartmentRepository departmentRepository;
+        private readonly IEmployeeRepository employeeRepository;
+        public CreateModel(IDepartmentRepository departmentRepository,
+            IEmployeeRepository employeeRepository)
+        {
+            this.departmentRepository = departmentRepository;
+            this.employeeRepository = employeeRepository;
+        }
         [BindProperty]
         public EmployeeViewModel? EmployeeViewModel { get; set; }
         public void OnGet()
         {
             EmployeeViewModel = new EmployeeViewModel();
             EmployeeViewModel.Employee = new Employee();
-            EmployeeViewModel.Departments = DepartmentRepository.GetDepartments();
+            EmployeeViewModel.Departments = departmentRepository.GetDepartments();
         }
 
         public IActionResult OnPost()
@@ -29,7 +37,7 @@ namespace DepartsCRUD.Pages.Employees
 
             if (EmployeeViewModel is not null && EmployeeViewModel.Employee is not null)
             {
-                EmployeeRepository.AddEmployee(EmployeeViewModel.Employee);
+                employeeRepository.AddEmployee(EmployeeViewModel.Employee);
             }
             return RedirectToPage("Index");
         }

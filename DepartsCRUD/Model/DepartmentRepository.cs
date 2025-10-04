@@ -2,23 +2,23 @@ using System;
 
 namespace DepartsCRUD.Model;
 
-public class DepartmentRepository
+public class DepartmentRepository: IDepartmentRepository
 {
-    private static List<Department> _departments = new List<Department>
+    private List<Department> _departments = new List<Department>
     {
         new Department (1, "Sales", "Sales Department" ),
         new Department (2, "Engineering", "Engineering Department"),
         new Department (3, "QA", "Quality Assurance Department")
     };
 
-    public static List<Department> GetDepartments(string? filter = null)
+    public List<Department> GetDepartments(string? filter = null)
     {
         if (string.IsNullOrWhiteSpace(filter)) return _departments;
         return _departments.Where(x => x.Name is not null && x.Name.ToLower().Contains(filter.ToLower())).ToList();
     }
 
-    public static Department? GetDepartmentById(int id) => _departments.FirstOrDefault(x => x.Id == id);
-    public static void AddDepartment(Department? department)
+    public  Department? GetDepartmentById(int id) => _departments.FirstOrDefault(x => x.Id == id);
+    public void AddDepartment(Department? department)
     {
         if (department is not null)
         {
@@ -28,7 +28,7 @@ public class DepartmentRepository
         }
     } 
 
-    public static void UpdateDepartment(Department? department)
+    public void UpdateDepartment(Department? department)
     {
         if (department is not null)
         {
@@ -41,7 +41,7 @@ public class DepartmentRepository
         }
     }
 
-    public static void DeleteDepartment(Department? department)
+    public void DeleteDepartment(Department? department)
     {
         if (department is not null)
         {

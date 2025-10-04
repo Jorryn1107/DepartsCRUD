@@ -6,6 +6,12 @@ namespace DepartsCRUD.Controllers
 {
     public class DepartmentsController : Controller
     {
+         private readonly IDepartmentRepository departmentRepository;
+        public DepartmentsController(IDepartmentRepository departmentRepository)
+        {
+            this.departmentRepository = departmentRepository;
+        }
+
         [HttpGet]
         public IActionResult Index()
         {
@@ -28,7 +34,7 @@ namespace DepartsCRUD.Controllers
         [HttpGet]
         public IActionResult Details(int id)
         {
-            var department = DepartmentRepository.GetDepartmentById(id);
+            var department = departmentRepository.GetDepartmentById(id);
             if (department == null)
             {
                 return View("Error", new List<string> { "Department not found." });
@@ -43,7 +49,7 @@ namespace DepartsCRUD.Controllers
             {
                 return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
-            DepartmentRepository.UpdateDepartment(department);
+            departmentRepository.UpdateDepartment(department);
             return RedirectToAction(nameof(Index));
         }
 
@@ -54,7 +60,7 @@ namespace DepartsCRUD.Controllers
             {
                 return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
-            DepartmentRepository.AddDepartment(department);
+            departmentRepository.AddDepartment(department);
             return RedirectToAction(nameof(Index));
         }
 
@@ -68,12 +74,12 @@ namespace DepartsCRUD.Controllers
         [HttpPost]
         public IActionResult Delete(int id)
         {
-            var department = DepartmentRepository.GetDepartmentById(id);
+            var department = departmentRepository.GetDepartmentById(id);
             if (department == null)
             {
                 return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
-            DepartmentRepository.DeleteDepartment(department);
+            departmentRepository.DeleteDepartment(department);
             return RedirectToAction(nameof(Index));
         }
 

@@ -2,9 +2,13 @@ using System;
 
 namespace DepartsCRUD.Model;
 
-public class EmployeeRepository
+public class EmployeeRepository: IEmployeeRepository
 {
-    private static List<Employee> _employees = new List<Employee>
+    public EmployeeRepository(IDepartmentRepository departmentRepository)
+    {
+        this.departmentRepository = departmentRepository;
+    }
+    private List<Employee> _employees = new List<Employee>
     {
         new Employee (1, "Alice", "Developer", 60000, 2),
         new Employee (2, "Bob", "QA Engineer", 55000, 3),
@@ -20,12 +24,13 @@ public class EmployeeRepository
         new Employee (12, "Leo", "Sales Manager", 72000, 1)
 
     };
+    private readonly IDepartmentRepository departmentRepository;
 
-    public static List<Employee> GetEmployees(string? filter = null, int? departmentId = null)
+    public List<Employee> GetEmployees(string? filter = null, int? departmentId = null)
     {
         foreach (Employee emp in _employees)
         {
-            emp.Department = DepartmentRepository.GetDepartmentById(emp.DepartmentId);
+            emp.Department = departmentRepository.GetDepartmentById(emp.DepartmentId);
         }
 
         if (departmentId.HasValue)
@@ -39,9 +44,9 @@ public class EmployeeRepository
         return _employees;
     }
 
-    public static Employee? GetEmployeeById(int id) => _employees.FirstOrDefault(x => x.Id == id);
+    public Employee? GetEmployeeById(int id) => _employees.FirstOrDefault(x => x.Id == id);
 
-    public static void AddEmployee(Employee? employee)
+    public void AddEmployee(Employee? employee)
     {
         if (employee is not null)
         {
@@ -51,7 +56,7 @@ public class EmployeeRepository
         }
     }
 
-    public static bool UpdateEmployee(Employee? employee)
+    public bool UpdateEmployee(Employee? employee)
     {
         if (employee is not null)
         {
@@ -68,7 +73,7 @@ public class EmployeeRepository
         return false;
     }
 
-    public static bool DeleteEmployee(Employee? employee)
+    public bool DeleteEmployee(Employee? employee)
     {
         if (employee is not null)
         {

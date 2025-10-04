@@ -8,13 +8,21 @@ namespace DepartsCRUD.Pages.Employees
 {
     public class EditModel : PageModel
     {
+        private readonly IDepartmentRepository departmentRepository;
+        private readonly IEmployeeRepository employeeRepository;
+        public EditModel(IDepartmentRepository departmentRepository,
+            IEmployeeRepository employeeRepository)
+        {
+            this.departmentRepository = departmentRepository;
+            this.employeeRepository = employeeRepository;
+        }
         [BindProperty]
         public EmployeeViewModel? EmployeeViewModel { get; set; }
         public void OnGet(int id)
         {
             EmployeeViewModel = new EmployeeViewModel();
-            EmployeeViewModel.Employee = EmployeeRepository.GetEmployeeById(id);
-            EmployeeViewModel.Departments = DepartmentRepository.GetDepartments();
+            EmployeeViewModel.Employee = employeeRepository.GetEmployeeById(id);
+            EmployeeViewModel.Departments = departmentRepository.GetDepartments();
         }
 
         public IActionResult Onpost()
@@ -27,7 +35,7 @@ namespace DepartsCRUD.Pages.Employees
 
             if (EmployeeViewModel is not null && EmployeeViewModel.Employee is not null)
             {
-                EmployeeRepository.UpdateEmployee(EmployeeViewModel.Employee);
+                employeeRepository.UpdateEmployee(EmployeeViewModel.Employee);
             }
 
             return RedirectToPage("Index");
@@ -36,14 +44,14 @@ namespace DepartsCRUD.Pages.Employees
         public IActionResult OnPostDeleteEmployee(int id)
         {
 
-            var employee = EmployeeRepository.GetEmployeeById(id);
+            var employee = employeeRepository.GetEmployeeById(id);
             if (employee is null)
             {
                 ModelState.AddModelError("id", "Employee not found.");
                var errors = ModelStateHelper.GetErrors(ModelState);
                 return RedirectToPage("/Error", new { errors });
             }
-            EmployeeRepository.DeleteEmployee(employee);
+            employeeRepository.DeleteEmployee(employee);
             return RedirectToPage("Index");
         }
     }

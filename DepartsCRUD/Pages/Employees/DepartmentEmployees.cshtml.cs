@@ -6,6 +6,11 @@ namespace DepartsCRUD.Pages.Employees
 {
     public class DepartmentEmployeesModel : PageModel
     {
+        private readonly IDepartmentRepository departmentRepository;
+        public DepartmentEmployeesModel(IDepartmentRepository departmentRepository)
+        {
+            this.departmentRepository = departmentRepository;
+        }
         public string? DepartmentName { get; set; }
         [BindProperty(SupportsGet = true)]
         public int? DepartmentId { get; set; }
@@ -13,7 +18,7 @@ namespace DepartsCRUD.Pages.Employees
         {
             if (DepartmentId.HasValue)
             {
-                var department = DepartmentRepository.GetDepartmentById(DepartmentId.Value);
+                var department = departmentRepository.GetDepartmentById(DepartmentId.Value);
                 DepartmentName = department?.Name;
 
             }
