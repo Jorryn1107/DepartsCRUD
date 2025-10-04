@@ -23,3 +23,4 @@
 /Users/joyce/Desktop/DepartsCRUD/DepartsCRUD/obj/Debug/net9.0/ref/DepartsCRUD.dll
 /Users/joyce/Desktop/DepartsCRUD/DepartsCRUD/obj/Debug/net9.0/DepartsCRUD.RazorAssemblyInfo.cache
 /Users/joyce/Desktop/DepartsCRUD/DepartsCRUD/obj/Debug/net9.0/DepartsCRUD.RazorAssemblyInfo.cs
+/Users/joyce/Desktop/DepartsCRUD/DepartsCRUD/bin/Debug/net9.0/DepartsCRUD.staticwebassets.runtime.json
