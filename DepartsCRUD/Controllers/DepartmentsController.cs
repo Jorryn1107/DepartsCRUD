@@ -1,3 +1,4 @@
+using DepartsCRUD.Filters;
 using DepartsCRUD.Helpers;
 using DepartsCRUD.Model;
 using Microsoft.AspNetCore.Mvc;
@@ -32,6 +33,7 @@ namespace DepartsCRUD.Controllers
         }
 
         [HttpGet]
+        //[EndpointExpiresFilter(ExpiryDate ="2028-10-3")]     
         public IActionResult Details(int id)
         {
             var department = departmentRepository.GetDepartmentById(id);

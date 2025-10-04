@@ -1,6 +1,11 @@
 using DepartsCRUD.Model;
+using DepartsCRUD.Filters;
+
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(option =>
+{
+    option.Filters.Add<WriteToConsoleResourceFilter>();
+});
 builder.Services.AddRazorPages();
 
 builder.Services.AddSingleton<IDepartmentRepository, DepartmentRepository>();
