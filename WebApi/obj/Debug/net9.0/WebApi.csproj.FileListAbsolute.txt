@@ -27,3 +27,7 @@
 /Users/joyce/Desktop/DepartsCRUD/WebApi/obj/Debug/net9.0/WebApi.csproj.AssemblyReference.cache
 /Users/joyce/Desktop/DepartsCRUD/WebApi/obj/Debug/net9.0/WebApi.MvcApplicationPartsAssemblyInfo.cs
 /Users/joyce/Desktop/DepartsCRUD/WebApi/obj/Debug/net9.0/WebApi.csproj.Up2Date
+/Users/joyce/Desktop/DepartsCRUD/WebApi/bin/Debug/net9.0/Microsoft.AspNetCore.OpenApi.dll
+/Users/joyce/Desktop/DepartsCRUD/WebApi/bin/Debug/net9.0/Swashbuckle.AspNetCore.Swagger.dll
+/Users/joyce/Desktop/DepartsCRUD/WebApi/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerGen.dll
+/Users/joyce/Desktop/DepartsCRUD/WebApi/bin/Debug/net9.0/Swashbuckle.AspNetCore.SwaggerUI.dll
