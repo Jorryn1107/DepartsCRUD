@@ -7,12 +7,10 @@ namespace DepartsCRUD.Controllers
 {
     public class DepartmentsController : Controller
     {
-         private readonly IDepartmentRepository departmentRepository;
         private readonly IDepartmentApiRepository departmentApiRepository;
 
-        public DepartmentsController(IDepartmentRepository departmentRepository, IDepartmentApiRepository departmentApiRepository)
+        public DepartmentsController(IDepartmentApiRepository departmentApiRepository)
         {
-            this.departmentRepository = departmentRepository;
             this.departmentApiRepository = departmentApiRepository;
         }
 
@@ -36,9 +34,9 @@ namespace DepartsCRUD.Controllers
         }
 
         [HttpGet]
-        public IActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
-            var department = departmentRepository.GetDepartmentById(id);
+            var department = await departmentApiRepository.GetDepartmentByIdAsync(id);
             if (department == null)
             {
                 return View("Error", new List<string> { "Department not found." });
@@ -47,24 +45,24 @@ namespace DepartsCRUD.Controllers
             return View(department);
         }
         [HttpPost]
-        public IActionResult Edit(Department department)
+        public async Task<IActionResult> Edit(Department department)
         {
             if (!ModelState.IsValid)
             {
                 return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
-            departmentRepository.UpdateDepartment(department);
+            await departmentApiRepository.UpdateDepartmentAsync(department);
             return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
-        public IActionResult Create(Department department)
+        public async Task<IActionResult> Create(Department department)
         {
             if (!ModelState.IsValid)
             {
                 return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
-            departmentRepository.AddDepartment(department);
+            await departmentApiRepository.AddDepartmentAsync(department);
             return RedirectToAction(nameof(Index));
         }
 
@@ -76,16 +74,22 @@ namespace DepartsCRUD.Controllers
 
 
         [HttpPost]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var department = departmentRepository.GetDepartmentById(id);
+            var department = await departmentApiRepository.GetDepartmentByIdAsync(id);
             if (department == null)
             {
                 return View("Error", ModelStateHelper.GetErrors(ModelState));
             }
-            departmentRepository.DeleteDepartment(department);
+            await departmentApiRepository.DeleteDepartmentAsync(department);
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> GetDepartments()
+        {
+            var departments = await departmentApiRepository.GetDepartmentsAsync();
+            return Json(departments);
+        }
     };
 }

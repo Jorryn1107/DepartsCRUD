@@ -5,14 +5,14 @@ namespace DepartsCRUD.ViewComponents;
 
 public class DepartmentListViewComponent: ViewComponent
 {
-    private readonly IDepartmentRepository departmentRepository;
-    public DepartmentListViewComponent(IDepartmentRepository departmentRepository)
+    private readonly IDepartmentApiRepository departmentRepository;
+    public DepartmentListViewComponent(IDepartmentApiRepository departmentRepository)
     {
         this.departmentRepository = departmentRepository;
     }
-    public IViewComponentResult Invoke(string? filter)
+    public async Task<IViewComponentResult> InvokeAsync(string? filter)
     {
-        var departments = departmentRepository.GetDepartments(filter);
+        var departments = await departmentRepository.GetDepartmentsAsync(filter);
         return View(departments);
 
     }
