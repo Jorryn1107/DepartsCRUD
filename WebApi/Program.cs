@@ -1,10 +1,16 @@
 using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using WebApi.Data;
 using WebApi.Endpoints;
 using WebApi.Models;
 using WebApi.Results;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<CompanyDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("CompanyManagement"));
+});
 
 builder.Services.AddProblemDetails();
 

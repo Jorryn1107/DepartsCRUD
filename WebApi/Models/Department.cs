@@ -8,7 +8,7 @@ namespace WebApi.Models
     {
         public Department()
         {
-            
+
         }
 
         public Department(int id, string name, string? description = "")
@@ -26,5 +26,6 @@ namespace WebApi.Models
 
         [StringLength(500)]
         public string? Description { get; set; }
+        public List<Employee>? Employees { get; set; }
     }
 }
