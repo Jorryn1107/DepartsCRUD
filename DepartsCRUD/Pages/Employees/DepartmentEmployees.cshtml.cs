@@ -1,9 +1,11 @@
 using DepartsCRUD.Model;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DepartsCRUD.Pages.Employees
 {
+    [Authorize]
     public class DepartmentEmployeesModel : PageModel
     {
         private readonly IDepartmentRepository departmentRepository;

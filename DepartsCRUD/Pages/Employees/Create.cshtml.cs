@@ -1,13 +1,14 @@
 using DepartsCRUD.Helpers;
 using DepartsCRUD.Model;
 using DepartsCRUD.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 
 namespace DepartsCRUD.Pages.Employees
 {
-    
+    [Authorize(Policy = "AdminOnly")]
     public class CreateModel : PageModel
     {
         private readonly IDepartmentRepository departmentRepository;

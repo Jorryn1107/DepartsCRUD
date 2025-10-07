@@ -1,11 +1,13 @@
 using DepartsCRUD.Helpers;
 using DepartsCRUD.Model;
 using DepartsCRUD.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DepartsCRUD.Pages.Employees
 {
+    [Authorize(Policy = "AdminOnly")]
     public class EditModel : PageModel
     {
         private readonly IDepartmentRepository departmentRepository;
@@ -40,7 +42,6 @@ namespace DepartsCRUD.Pages.Employees
 
             return RedirectToPage("Index");
         }
-
         public IActionResult OnPostDeleteEmployee(int id)
         {
 
@@ -48,7 +49,7 @@ namespace DepartsCRUD.Pages.Employees
             if (employee is null)
             {
                 ModelState.AddModelError("id", "Employee not found.");
-               var errors = ModelStateHelper.GetErrors(ModelState);
+                var errors = ModelStateHelper.GetErrors(ModelState);
                 return RedirectToPage("/Error", new { errors });
             }
             employeeRepository.DeleteEmployee(employee);

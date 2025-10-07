@@ -14,6 +14,19 @@ builder.Services.AddHttpClient("ApiEndpoint", client =>
     client.BaseAddress = new Uri("http://localhost:5065/");
 });
 
+builder.Services.AddAuthentication("Cookie")
+    .AddCookie("Cookie", options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.Cookie.Name = "Cookie";
+        options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", policy => policy.RequireClaim("Role", "Admin"));
+});    
+
 var app = builder.Build();
 
 app.UseStaticFiles(
@@ -26,6 +39,9 @@ app.UseStaticFiles(
         }
     }
 );
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
