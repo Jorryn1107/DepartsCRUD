@@ -26,6 +26,8 @@ namespace WebApi.Models
 
         [StringLength(500)]
         public string? Description { get; set; }
+        
+        [JsonIgnore]
         public List<Employee>? Employees { get; set; }
     }
 }

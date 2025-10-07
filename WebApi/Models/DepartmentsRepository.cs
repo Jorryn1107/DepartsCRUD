@@ -16,7 +16,7 @@ namespace WebApi.Models
             return _departments.Any(x => x.Id == departmentId);
         }
 
-        public List<Department> GetDepartments(string? filter = null)
+        public List<Department>? GetDepartments(string? filter = null)
         {
             if (string.IsNullOrWhiteSpace(filter)) return _departments;
 
