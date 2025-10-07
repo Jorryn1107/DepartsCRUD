@@ -30,7 +30,7 @@ namespace WebApi.Models
             return _employees.Any(x => x.Id == employeeId);
         }
 
-        public List<Employee> GetEmployees(string? filter = null, int? departmentId = null)
+        public List<Employee>? GetEmployees(string? filter = null, int? departmentId = null)
         {
             foreach (Employee emp in _employees)
             {

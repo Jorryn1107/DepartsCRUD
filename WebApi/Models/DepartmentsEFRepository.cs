@@ -14,7 +14,7 @@ public class DepartmentsEFRepository : IDepartmentsRepository
     public void AddDepartment(Department? department)
     {
         if (department == null) return;
-        context.Add(department);
+        context.Departments?.Add(department);
         context.SaveChanges();
     }
 
