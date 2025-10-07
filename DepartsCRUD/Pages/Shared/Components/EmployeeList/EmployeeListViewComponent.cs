@@ -5,14 +5,15 @@ namespace DepartsCRUD.Pages.Shared.Components.EmployeeList;
 
 public class EmployeeListViewComponent: ViewComponent
 {
-    private readonly IEmployeeRepository employeeRepository;
-    public EmployeeListViewComponent(IEmployeeRepository employeeRepository)
+    private readonly IEmployeeApiRepository employeeRepository;
+    public EmployeeListViewComponent(IEmployeeApiRepository employeeRepository)
     {
         this.employeeRepository = employeeRepository;
     }
 
-    public IViewComponentResult Invoke(string? filter, int? departmentId)
+    public async Task<IViewComponentResult> InvokeAsync(string? filter, int? departmentId)
     {
-        return View(employeeRepository.GetEmployees(filter, departmentId));
+        var employees = await employeeRepository.GetEmployeesAsync(filter, departmentId);
+        return View(employees);
     }
 }

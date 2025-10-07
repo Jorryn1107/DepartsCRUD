@@ -1,4 +1,5 @@
-﻿using WebApi.Filters;
+﻿using Microsoft.AspNetCore.Authorization;
+using WebApi.Filters;
 using WebApi.Models;
 using WebApi.Results;
 using static System.Net.Mime.MediaTypeNames;
@@ -16,7 +17,7 @@ namespace WebApi.Endpoints
                 return new HtmlResult(html);
             });
 
-            app.MapGet("/employees", [Tags("Web API -Employees")](IEmployeesRepository employeesRepository) =>
+            app.MapGet("/employees", [Authorize][Tags("Web API -Employees")](IEmployeesRepository employeesRepository) =>
             {
                 var employees = employeesRepository.GetEmployees();
 

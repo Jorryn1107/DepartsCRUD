@@ -10,24 +10,24 @@ namespace DepartsCRUD.Pages.Employees
     [Authorize(Policy = "AdminOnly")]
     public class EditModel : PageModel
     {
-        private readonly IDepartmentRepository departmentRepository;
-        private readonly IEmployeeRepository employeeRepository;
-        public EditModel(IDepartmentRepository departmentRepository,
-            IEmployeeRepository employeeRepository)
+        private readonly IDepartmentApiRepository departmentRepository;
+        private readonly IEmployeeApiRepository employeeRepository;
+        public EditModel(IDepartmentApiRepository departmentRepository,
+                 IEmployeeApiRepository employeeRepository)
         {
             this.departmentRepository = departmentRepository;
             this.employeeRepository = employeeRepository;
         }
         [BindProperty]
         public EmployeeViewModel? EmployeeViewModel { get; set; }
-        public void OnGet(int id)
+        public async Task OnGetAsync(int id)
         {
             EmployeeViewModel = new EmployeeViewModel();
-            EmployeeViewModel.Employee = employeeRepository.GetEmployeeById(id);
-            EmployeeViewModel.Departments = departmentRepository.GetDepartments();
+            EmployeeViewModel.Employee = await employeeRepository.GetEmployeeByIdAsync(id);
+            EmployeeViewModel.Departments = await departmentRepository.GetDepartmentsAsync();
         }
 
-        public IActionResult Onpost()
+        public async Task<IActionResult> Onpost()
         {
             if (!ModelState.IsValid)
             {
@@ -37,22 +37,22 @@ namespace DepartsCRUD.Pages.Employees
 
             if (EmployeeViewModel is not null && EmployeeViewModel.Employee is not null)
             {
-                employeeRepository.UpdateEmployee(EmployeeViewModel.Employee);
+                await employeeRepository.UpdateEmployeeAsync(EmployeeViewModel.Employee);
             }
 
             return RedirectToPage("Index");
         }
-        public IActionResult OnPostDeleteEmployee(int id)
+        public async Task<IActionResult> OnPostDeleteEmployee(int id)
         {
 
-            var employee = employeeRepository.GetEmployeeById(id);
+            var employee = await employeeRepository.GetEmployeeByIdAsync(id);
             if (employee is null)
             {
                 ModelState.AddModelError("id", "Employee not found.");
                 var errors = ModelStateHelper.GetErrors(ModelState);
                 return RedirectToPage("/Error", new { errors });
             }
-            employeeRepository.DeleteEmployee(employee);
+            await employeeRepository.DeleteEmployeeAsync(employee);
             return RedirectToPage("Index");
         }
     }
