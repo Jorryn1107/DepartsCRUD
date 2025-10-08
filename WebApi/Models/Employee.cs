@@ -20,8 +20,7 @@ namespace WebApi.Models
         [Display(Name="Department")]
         [Range(minimum: 1, maximum: int.MaxValue, ErrorMessage = "The department is required.")]
         public int DepartmentId { get; set; }
-
-        [JsonIgnore]
+        
         public Department? Department { get; set; }
 
         public Employee()

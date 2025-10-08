@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DepartsCRUD.Pages.Employees
 {
-    [Authorize]
+    /* [Authorize] */
     public class IndexModel : PageModel
     {
         public List<Employee>? Employees { get; set; }

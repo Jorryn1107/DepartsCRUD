@@ -42,15 +42,20 @@ public class EmployeesEFRepository : IEmployeesRepository
 
     public List<Employee>? GetEmployees(string? filter = null, int? departmentId = null)
     {
+        var query = context.Employees!
+        .Include(e => e.Department) 
+        .AsQueryable();
+
         if (departmentId.HasValue)
         {
-            return context.Employees?.Where(x => x.DepartmentId == departmentId.Value).ToList();
+            query = query.Where(x => x.DepartmentId == departmentId.Value);
         }
         else if (!string.IsNullOrWhiteSpace(filter))
         {
-            return context.Employees?.Where(x => EF.Functions.Like(x.Name, $"%{filter}%")).ToList();
+            query = query.Where(x => EF.Functions.Like(x.Name!, $"%{filter}%"));
         }
-        return context.Employees?.ToList();
+
+        return query.ToList();
     }
 
     public bool UpdateEmployee(Employee? employee)

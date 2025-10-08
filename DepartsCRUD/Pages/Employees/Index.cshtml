@@ -5,7 +5,7 @@
     <h3>Employees</h3>
 }
 
-@await Html.PartialAsync("_SearchBar")
+<partial name="_SearchBar" />
 
 <table class="table table-strip">
     <thead>
@@ -22,6 +22,7 @@
     </tbody>
 </table>
 <br />
+
 <a class="btn btn-primary" asp-page="/employees/create">Add</a>
 
 @section Scripts {
@@ -35,8 +36,10 @@
 
     async function loadEmployees(filter) {
         var response = await fetch(`/employees?filter=${filter}&handler=SearchEmployeeResult`);
-        var departmentSHTML = await response.text();
-        document.querySelector("#employee-list").innerHTML = departmentSHTML;
+        
+        var html = await response.text();
+        console.log("Response HTML:", html);
+        document.querySelector("#employee-list").innerHTML = html;
     }
 
 </script>

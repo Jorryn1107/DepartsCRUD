@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DepartsCRUD.Controllers
 {
-    [Authorize]
+   /*  [Authorize] */
     public class DepartmentsController : Controller
     {
         private readonly IDepartmentApiRepository departmentApiRepository;
@@ -47,7 +47,7 @@ namespace DepartsCRUD.Controllers
             return View(department);
         }
         [HttpPost]
-        [Authorize(Policy = "AdminOnly")]
+        /* [Authorize(Policy = "AdminOnly")] */
         public async Task<IActionResult> Edit(Department department)
         {
             if (!ModelState.IsValid)
@@ -59,7 +59,7 @@ namespace DepartsCRUD.Controllers
         }
 
         [HttpPost]
-        [Authorize(Policy = "AdminOnly")]
+       /*  [Authorize(Policy = "AdminOnly")] */
         public async Task<IActionResult> Create(Department department)
         {
             if (!ModelState.IsValid)
@@ -78,7 +78,7 @@ namespace DepartsCRUD.Controllers
 
 
         [HttpPost]
-        [Authorize(Policy = "AdminOnly")]
+        /* [Authorize(Policy = "AdminOnly")] */
         public async Task<IActionResult> Delete(int id)
         {
             var department = await departmentApiRepository.GetDepartmentByIdAsync(id);

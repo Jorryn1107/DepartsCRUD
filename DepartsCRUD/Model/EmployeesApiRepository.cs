@@ -45,11 +45,20 @@ public class EmployeesApiRepository : IEmployeeApiRepository
     public async Task<List<Employee>> GetEmployeesAsync(string? filter = null, int? departmentId = null)
     {
         var client = httpClientFactory.CreateClient("ApiEndpoint");
-        var response = await client.GetAsync($"/employees/?filter={filter??string.Empty}&departmentId={departmentId??0}");
+        var response = await client.GetAsync($"/employees/?filter={filter ?? string.Empty}&departmentId={departmentId ?? 0}");
         response.EnsureSuccessStatusCode();
 
         var responseString = await response.Content.ReadAsStringAsync();
-        return JsonSerializer.Deserialize<List<Employee>>(responseString, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        var employees = JsonSerializer.Deserialize<List<Employee>>(
+                responseString,
+                new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+        if (employees is null) employees = new List<Employee>();
+
+        return employees;
     }
 
     public async Task UpdateEmployeeAsync(Employee? employee)

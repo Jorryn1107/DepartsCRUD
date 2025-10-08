@@ -20,6 +20,6 @@
     <tbody id="employee-list">
        @* @await Component.InvokeAsync("EmployeeList", new {filter = "", departmentId = Model.DepartmentId}); *@
 
-       <vc:employee-list filter="" department-id="Model.DepartmentId" />
+       <vc:employee-list filter="" department-id="@Model.DepartmentId" />
     </tbody>
 </table>

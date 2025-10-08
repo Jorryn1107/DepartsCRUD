@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace DepartsCRUD.Pages.Employees
 {
-    [Authorize(Policy = "AdminOnly")]
+    /* [Authorize(Policy = "AdminOnly")] */
     public class EditModel : PageModel
     {
         private readonly IDepartmentApiRepository departmentRepository;

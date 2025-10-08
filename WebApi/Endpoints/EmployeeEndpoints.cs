@@ -12,25 +12,28 @@ namespace WebApi.Endpoints
         {
             app.MapGet("/", HtmlResult () =>
             {
-                string html = "<h2>Welcome to our API</h2> Our API is used to learn ASP.NET CORE.";
+                string html = "<h2>Welcome to API";
 
                 return new HtmlResult(html);
             });
 
-            app.MapGet("/employees", [Authorize][Tags("Web API -Employees")](IEmployeesRepository employeesRepository) =>
+            app.MapGet("/employees", [Tags("Web API -Employees")] (string? filter, int? departmentId, IEmployeesRepository employeesRepository) =>
             {
-                var employees = employeesRepository.GetEmployees();
+                if (string.IsNullOrWhiteSpace(filter)) filter = null;
+                if (departmentId == 0) departmentId = null;
+
+                var employees = employeesRepository.GetEmployees(filter, departmentId);
 
                 return TypedResults.Ok(employees);
             });
 
-            app.MapGet("/employees/{id:int}", [Tags("Web API -Employees")](int id, IEmployeesRepository employeesRepository) =>
+            app.MapGet("/employees/{id:int}", [Tags("Web API -Employees")] (int id, IEmployeesRepository employeesRepository) =>
             {
                 var employee = employeesRepository.GetEmployeeById(id);
                 return TypedResults.Ok(employee);
             }).AddEndpointFilter<EnsureEmployeeExistsFilter>();
 
-            app.MapPost("/employees", [Tags("Web API -Employees")](Employee employee, IEmployeesRepository employeesRepository) =>
+            app.MapPost("/employees", [Tags("Web API -Employees")] (Employee employee, IEmployeesRepository employeesRepository) =>
             {
                 employeesRepository.AddEmployee(employee);
                 return TypedResults.Created($"/employees/{employee.Id}", employee);
@@ -38,20 +41,20 @@ namespace WebApi.Endpoints
             }).WithParameterValidation()
             .AddEndpointFilter<EmployeeCreateFilter>();
 
-            app.MapPut("/employees/{id:int}", [Tags("Web API -Employees")](int id, Employee employee, IEmployeesRepository employeesRepository) =>
+            app.MapPut("/employees/{id:int}", [Tags("Web API -Employees")] (int id, Employee employee, IEmployeesRepository employeesRepository) =>
             {
                 employeesRepository.UpdateEmployee(employee);
-                return TypedResults.NoContent();                   
+                return TypedResults.NoContent();
             }).WithParameterValidation()
             .AddEndpointFilter<EnsureEmployeeExistsFilter>()
-            .AddEndpointFilter<EmployeeUpdateFilter>();            
+            .AddEndpointFilter<EmployeeUpdateFilter>();
 
-            app.MapDelete("/employees/{id:int}", [Tags("Web API -Employees")](int id, IEmployeesRepository employeesRepository) =>
+            app.MapDelete("/employees/{id:int}", [Tags("Web API -Employees")] (int id, IEmployeesRepository employeesRepository) =>
             {
                 var employee = employeesRepository.GetEmployeeById(id);
                 employeesRepository.DeleteEmployee(employee);
 
-                return TypedResults.Ok(employee);                    
+                return TypedResults.Ok(employee);
             }).AddEndpointFilter<EnsureEmployeeExistsFilter>();
         }
     }
